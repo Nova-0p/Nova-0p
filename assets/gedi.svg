@@ -3,15 +3,17 @@
     <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#E5FC53"/><stop offset="1" stop-color="#E5FC53" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="glow" cx="1" cy="0" r="0.9">
-      <stop offset="0" stop-color="#E5FC53" stop-opacity="0.13"/><stop offset="1" stop-color="#E5FC53" stop-opacity="0"/>
+    <radialGradient id="glow" cx="1" cy="0" r=".9">
+      <stop offset="0" stop-color="#E5FC53" stop-opacity=".13"/><stop offset="1" stop-color="#E5FC53" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="f"><rect width="430" height="230" rx="12"/></clipPath>
   </defs>
   <style>
     .star { opacity: .12; animation: tw ease-in-out infinite alternate; }
     @keyframes tw { to { opacity: .55; } }
-    @media (prefers-reduced-motion: reduce) { .star { animation: none; } }
+    .pulse { animation: pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
+    @media (prefers-reduced-motion: reduce) { .star, .pulse { animation: none; } }
   </style>
   <g clip-path="url(#f)">
     <rect width="430" height="230" fill="#0d1117"/>
@@ -21,34 +23,36 @@
     <circle cx="264.7" cy="201.0" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:2.8s;animation-delay:3.6s"/>
     <circle cx="182.4" cy="117.7" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:3.8s;animation-delay:0.3s"/>
     <circle cx="332.2" cy="134.1" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:4.7s;animation-delay:4.9s"/>
-    <circle cx="158.2" cy="170.6" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:5.9s;animation-delay:1.4s"/>
+    <circle cx="158.2" cy="170.6" r="1" fill="#c9d1d9" class="star" style="animation-duration:5.9s;animation-delay:1.4s"/>
     <circle cx="411.5" cy="130.6" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:3.1s;animation-delay:2.4s"/>
     <circle cx="335.7" cy="152.6" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:3.1s;animation-delay:0.9s"/>
     <circle cx="141.9" cy="182.6" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:4.5s;animation-delay:0.4s"/>
-    <circle cx="184.4" cy="129.6" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:5.4s;animation-delay:1.7s"/>
-    <circle cx="161.0" cy="69.7" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:5.6s;animation-delay:2.3s"/>
+    <circle cx="184.4" cy="129.6" r="1" fill="#c9d1d9" class="star" style="animation-duration:5.4s;animation-delay:1.7s"/>
+    <circle cx="161.0" cy="69.7" r="1" fill="#c9d1d9" class="star" style="animation-duration:5.6s;animation-delay:2.3s"/>
     <circle cx="98.4" cy="40.0" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:5.0s;animation-delay:4.1s"/>
     <circle cx="106.5" cy="124.7" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:5.8s;animation-delay:0.8s"/>
     <circle cx="411.7" cy="20.0" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:3.9s;animation-delay:0.8s"/>
     <circle cx="101.4" cy="10.7" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:5.3s;animation-delay:4.7s"/>
     <circle cx="231.0" cy="219.5" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.7s;animation-delay:4.9s"/>
     <circle cx="164.1" cy="49.4" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.4s;animation-delay:2.7s"/>
-    <circle cx="320.5" cy="106.2" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:3.3s;animation-delay:0.5s"/>
+    <circle cx="320.5" cy="106.2" r="1" fill="#c9d1d9" class="star" style="animation-duration:3.3s;animation-delay:0.5s"/>
     <circle cx="227.0" cy="44.3" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:3.4s;animation-delay:2.1s"/>
-    <circle cx="381.0" cy="103.2" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:4.8s;animation-delay:2.1s"/>
+    <circle cx="381.0" cy="103.2" r="1" fill="#c9d1d9" class="star" style="animation-duration:4.8s;animation-delay:2.1s"/>
     <circle cx="76.3" cy="140.0" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:2.7s;animation-delay:4.8s"/>
-    <circle cx="379.6" cy="167.6" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:4.0s;animation-delay:1.5s"/>
+    <circle cx="379.6" cy="167.6" r="1" fill="#c9d1d9" class="star" style="animation-duration:4.0s;animation-delay:1.5s"/>
     <rect width="430" height="2" fill="url(#edge)"/>
   </g>
   <rect x=".5" y=".5" width="429" height="229" rx="12" fill="none" stroke="#30363d"/>
-  <text x="28" y="40" fill="#E5FC53" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px;letter-spacing:1px">02  /  FULL-STACK · REALTIME</text>
-  <text x="402" y="40" text-anchor="end" fill="#7d8590" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">↗</text>
+  <text x="28" y="40" fill="#E5FC53" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px;letter-spacing:1px">02  /  FULL-STACK · REALTIME</text>
+  <text x="402" y="40" text-anchor="end" fill="#7d8590" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace;font-size:13px">↗</text>
   <text x="28" y="78" fill="#e6edf3" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:25px;font-weight:700">गedi</text>
   <text x="28" y="99" fill="#e6edf3" opacity=".85" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:14px;font-style:italic">Nobody to go with? Go anyway.</text>
-    <text x="28" y="122" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">Find small plans nearby, join, chat live, show up</text>
-    <text x="28" y="142" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">and rate each other. Opens on a scroll-driven</text>
-    <text x="28" y="162" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">3D city built with three.js.</text>
+  <text x="28" y="122" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">Find small plans nearby, join, chat live, show up</text>
+  <text x="28" y="142" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">and rate each other. Opens on a scroll-driven</text>
+  <text x="28" y="162" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">3D city built with three.js.</text>
   <line x1="28" y1="184" x2="402" y2="184" stroke="#30363d"/>
-  <text x="28" y="208" fill="#7d8590" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">react · express · mongodb · socket.io</text>
-  <text x="402" y="208" text-anchor="end" fill="#E5FC53" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">● live</text>
+  <text x="28" y="208" fill="#7d8590" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">react · express · mongodb · socket.io</text>
+  <circle class="pulse" cx="360" cy="204" r="3.5" fill="none" stroke="#E5FC53" stroke-width="1.2"/>
+  <circle cx="360" cy="204" r="3.5" fill="#E5FC53"/>
+  <text x="402" y="208" text-anchor="end" fill="#E5FC53" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">live</text>
 </svg>
