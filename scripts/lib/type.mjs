@@ -8,21 +8,21 @@ const require = createRequire(import.meta.url)
 const file = (pkg, name) => require.resolve(`${pkg}/files/${name}`)
 
 const FACES = {
-  // Archivo: the grotesque used for headings (width and weight are both variable).
+  // Archivo: the heavy grotesque the big ASCII letters are cut from, and the project names.
   display: { path: file('@fontsource-variable/archivo', 'archivo-latin-wdth-normal.woff2') },
-  // Instrument Serif: the one soft voice, for sentences.
-  serif: { path: file('@fontsource/instrument-serif', 'instrument-serif-latin-400-normal.woff2') },
-  serifItalic: { path: file('@fontsource/instrument-serif', 'instrument-serif-latin-400-italic.woff2') },
-  // JetBrains Mono: labels, numbers, anything that reads as data.
+  // JetBrains Mono: everything else. This is a terminal.
   mono: { path: file('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff2') },
   monoMedium: { path: file('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-500-normal.woff2') },
+  monoBold: { path: file('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-800-normal.woff2') },
 }
 
+// Ligatures off: in a terminal every character keeps its own cell.
+const PLAIN = { liga: false, calt: false, clig: false }
 const loaded = new Map()
 export function registerFace(name, path) {
   FACES[name] = { path }
 }
-function face(name, axes) {
+export function face(name, axes) {
   const key = name + JSON.stringify(axes || {})
   if (!loaded.has(key)) {
     if (!FACES[name]) throw new Error(`Unknown face: ${name}`)
@@ -44,7 +44,7 @@ export class Sheet {
   text(str, { x = 0, y = 0, size = 16, face: faceName = 'mono', axes, fill, tracking = 0, anchor = 'start', attrs = '' } = {}) {
     const { font, key } = face(faceName, axes)
     const scale = size / font.unitsPerEm
-    const run = font.layout(String(str))
+    const run = font.layout(String(str), PLAIN)
     const track = tracking * font.unitsPerEm // tracking is given in em
     let pen = 0
     const uses = []
@@ -67,9 +67,26 @@ export class Sheet {
     return { svg, width, left, right: left + width }
   }
 
+  // Places single characters on a grid: `cells` is a list of [char, x, y] with x,y the
+  // left end of the baseline. All of them share one group, so a big field stays small.
+  cells(cells, { size, face: faceName = 'mono', fill, attrs = '' }) {
+    const { font, key } = face(faceName)
+    const k = size / font.unitsPerEm
+    const uses = []
+    for (const [ch, x, y] of cells) {
+      const glyph = font.glyphForCodePoint(ch.codePointAt(0))
+      if (glyph.id === 0) throw new Error(`"${faceName}" has no glyph for "${ch}"`)
+      const d = glyph.path.toSVG()
+      if (!d) continue
+      uses.push(`<use href="#${this.#glyphId(key, glyph.id, d)}" x="${Math.round(x / k)}" y="${Math.round(-y / k)}"/>`)
+    }
+    const s3 = Math.round(k * 10000) / 10000
+    return `<g transform="scale(${s3} ${-s3})"${fill ? ` fill="${fill}"` : ''}${attrs ? ' ' + attrs : ''}>${uses.join('')}</g>`
+  }
+
   measure(str, opts = {}) {
     const { font } = face(opts.face || 'mono', opts.axes)
-    const run = font.layout(String(str))
+    const run = font.layout(String(str), PLAIN)
     const track = (opts.tracking || 0) * font.unitsPerEm
     const total = run.positions.reduce((sum, p) => sum + p.xAdvance + track, 0) - (run.glyphs.length ? track : 0)
     return (total * (opts.size || 16)) / font.unitsPerEm

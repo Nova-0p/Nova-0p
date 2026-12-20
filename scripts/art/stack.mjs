@@ -1,41 +1,35 @@
-// The stack: four groups, every mark in the same quiet ink. Icons: Simple Icons (CC0).
-import * as icons from 'simple-icons'
+// `cat stack`: four lines, one per kind of work. A light checks each tool in turn.
 import { Sheet } from '../lib/type.mjs'
-import { C, TEXT, MONO, hair, svg, r } from '../lib/kit.mjs'
-import { stack as groups } from '../content.mjs'
+import { C, CW, CH, origin, grid, rect, svg, r } from '../lib/kit.mjs'
+import { me, stack } from '../content.mjs'
 
-function mark(id, x, y, size) {
-  const icon = icons[`si${id}`]
-  if (!icon) throw new Error(`No Simple Icons entry called "${id}"`)
-  return `<path transform="translate(${r(x)} ${r(y)}) scale(${r(size / 24)})" d="${icon.path}" fill="${C.mute}"/>`
-}
-
-function stack(compact) {
+function draw(compact) {
   const s = new Sheet()
   const W = compact ? 600 : 1200
-  const mono = { ...MONO, size: compact ? 16 : 13.5 }
-  const name = { ...TEXT, size: compact ? 21 : 17.5 }
-  const icon = compact ? 21 : 17
-  const pitch = compact ? 37 : 30
-  const body = [hair(0, 0.5, W, 0.5)]
-  const cols = compact ? 2 : 4
-  const x0 = compact ? 28 : 110
-  const colW = compact ? 286 : 262
-  const blockH = (compact ? 78 : 76) + 4 * pitch
-  groups.forEach((g, i) => {
-    const x = x0 + (i % cols) * colW
-    const y = Math.floor(i / cols) * blockH
-    if (compact && i >= cols && i % cols === 0) body.push(hair(0, y + 0.5, W, y + 0.5))
-    body.push(s.text(g.group, { ...mono, face: 'monoMedium', x, y: y + (compact ? 50 : 52), fill: C.lime }).svg)
-    g.items.forEach(([text, id], k) => {
-      const base = y + (compact ? 92 : 88) + k * pitch
-      body.push(mark(id, x, base - icon + 2.5, icon), s.text(text, { ...name, x: x + icon + 12, y: base, fill: C.ink }).svg)
+  const rows = compact ? 12 : 7
+  const H = rows * CH
+  const g = grid(s, { cw: CW, ch: CH, ox: origin(compact) })
+  const pad = compact ? 1 : 2
+  const ps = `${me.handle} ~ %`
+  const body = [rect(0, 0, W, 1, C.line), g.put(ps, pad, 1, C.violet, { face: 'monoMedium' }), g.put('cat stack', pad + ps.length + 1, 1, C.ink)]
+  const per = compact ? 2 : 4
+  const at = compact ? [12, 29] : [14, 32, 50, 68]
+  let n = 0
+  const count = stack.reduce((sum, group) => sum + group.items.length, 0)
+  const beat = 0.4
+  stack.forEach((group, gi) => {
+    const top = compact ? 3 + gi * 2 : 2 + gi
+    body.push(g.put(group.group, pad, top, C.coral, { face: 'monoMedium' }))
+    group.items.forEach((item, i) => {
+      const col = at[i % per], row = top + Math.floor(i / per)
+      body.push(g.put(item, col, row, C.ink), g.put(item, col, row, C.cyan, { face: 'monoMedium', attrs: `class="fl" style="animation-delay:${r(n++ * beat)}s"` }))
     })
   })
-  if (!compact) body.push(s.text('STACK', { ...mono, x: 40, y: 52, fill: C.mute }).svg)
-  const H = Math.ceil(groups.length / cols) * blockH
-  const title = 'Stack. ' + groups.map((g) => `${g.group}: ${g.items.map((i) => i[0]).join(', ')}`).join('. ') + '.'
-  return svg({ W, H, sheet: s, body: body.join(''), title })
+  const style = `
+    .fl{opacity:0;animation:fl ${r(count * beat)}s steps(1) infinite}
+    @keyframes fl{0%{opacity:1}${r(100 / count)}%,100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}`
+  return svg({ W, H, sheet: s, body: body.join(''), style, title: `Stack. ${stack.map((group) => `${group.group}: ${group.items.join(', ')}`).join('. ')}.` })
 }
 
-export default { stack }
+export default { stack: draw }
