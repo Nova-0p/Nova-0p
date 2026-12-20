@@ -73,7 +73,7 @@ function ledger(theme, compact) {
     const monday = date.getUTCDay() === 1
     const named = d === 0 || d === days - 1 || (monday && d > 2 && d < days - 3)
     out.push(line(dx + 0.5, base + 6, dx + 0.5, base + (named ? 14 : 10), named ? t.ink : t.rule))
-    if (named) out.push(label(stamp(date), d === days - 1 ? x1 : dx, base + (compact ? 34 : 32), { anchor: d === days - 1 ? 'end' : 'start', size: compact ? 14 : 12.5 }).svg)
+    if (named) out.push(label(stamp(date), d === days - 1 ? x1 : dx, base + (compact ? 34 : 32), { anchor: d === days - 1 ? 'end' : 'start', size: compact ? 15 : 12.5 }).svg)
   }
   out.push(line(chartX, base + 6, x1, base + 6, t.rule))
 

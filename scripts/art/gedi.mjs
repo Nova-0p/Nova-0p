@@ -64,7 +64,7 @@ function map(s, t, label, id, x, y, w, h, compact) {
     { at: [you[0] - 18 * k, you[1] + 104 * k], name: P.pins[2] },
     { at: [w - (compact ? 150 : 132), 34], name: P.pins[3], far: true },
   ]
-  const size = compact ? 15 : 12.5
+  const size = compact ? 16 : 12.5
   const out = []
   out.push(`<clipPath id="${id}w"><rect width="${w}" height="${h}"/></clipPath>`)
   out.push(`<clipPath id="${id}r"><circle cx="${r(you[0])}" cy="${r(you[1])}" r="${(rMin + rMax) / 2}">${grow('r', rMin, rMax)}</circle></clipPath>`)
@@ -108,7 +108,7 @@ function spec(s, t, label, x, y, w, compact) {
   const pitch = compact ? 34 : 29
   for (const [key, value] of P.spec) {
     y += pitch
-    out.push(label(key, x, y - (compact ? 10 : 9)).svg, label(value, x + (compact ? 100 : 92), y - (compact ? 10 : 9), { fill: t.ink }).svg)
+    out.push(label(key, x, y - (compact ? 10 : 9)).svg, label(value, x + (compact ? 106 : 92), y - (compact ? 10 : 9), { fill: t.ink }).svg)
     out.push(line(x, y, x + w, y, t.rule))
   }
   return { svg: out.join(''), bottom: y }

@@ -13,7 +13,7 @@ export function plateHead(s, t, compact, fig, kind) {
   const { W, M } = dims(compact)
   const label = labeller(s, t, compact)
   const y = compact ? 52 : 60
-  const out = [label(fig, M, y, { strong: true, fill: t.ink }).svg, label(kind, M + (compact ? 92 : 94), y).svg]
+  const out = [label(fig, M, y, { strong: true, fill: t.ink }).svg, label(kind, M + (compact ? 106 : 94), y).svg]
   out.push(registration(W - M - 9, y - 5, 5.5, t.mute), line(M, y + 18, W - M, y + 18, t.ink, 1.5))
   return { svg: out.join(''), bottom: y + 18 }
 }
@@ -175,7 +175,7 @@ function narrow(t) {
   }
 
   // The graph, top to bottom.
-  const sz = 15
+  const sz = 16.5
   const nh = 42
   y += 44
   out.push(line(M, y, W - M, y, t.rule))
@@ -200,7 +200,7 @@ function narrow(t) {
   g.push(wk.svg)
   g.push(
     `<path d="M${wx} ${wk.bottom + 16}l8 8m0 -8l-8 8" stroke="${t.accent}" stroke-width="1.6" fill="none"/>`,
-    label('NO CITATION, NO CLAIM', wx + 20, wk.bottom + 26, { size: sz }).svg,
+    label('NO CITATION, NO CLAIM', wx + 20, wk.bottom + 26, { size: sz - 1.5 }).svg,
   )
   // The tail.
   const ty = wk.bottom + 66
