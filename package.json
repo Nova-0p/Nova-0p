@@ -4,8 +4,7 @@
   "type": "module",
   "description": "Build script for the profile README artwork. Edit scripts/content.mjs, then run: npm run build",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "activity": "node scripts/fetch-activity.mjs && node scripts/build.mjs"
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "5.3.1",
