@@ -5,8 +5,7 @@ import { Sheet } from '../lib/type.mjs'
 import { C, CW, CH, MOTION, origin, grid, rect, svg, r, chase, dot, wrap } from '../lib/kit.mjs'
 import { me, projects } from '../content.mjs'
 
-const STATE = { LIVE: C.cyan, EVALUATED: C.violet }
-const light = (delay) => `class="fl" style="animation-delay:${r(delay)}s"`
+const STATE = { LIVE: C.cyan }
 
 // ResearchPilot: every claim is checked; the one without a source is cut.
 function verify(g, col, row) {
@@ -27,33 +26,6 @@ function verify(g, col, row) {
     .strike{transform:scaleX(0);animation:strike 6s linear infinite}
     @keyframes strike{0%,12%{transform:scaleX(0)}18%,88%{transform:scaleX(1)}88.1%,100%{transform:scaleX(0)}}`
   return { svg: out.join(''), css, reduced: '.v{opacity:1}.strike{transform:none}' }
-}
-
-// RAG chat: two retrievers, one fused ranking, an answer. Or no answer.
-function fuse(g, col, row) {
-  const base = [
-    ['dense -+', 0, 0],
-    ['+-> rrf ->', 7, 1],
-    ['bm25  -+', 0, 2],
-  ]
-  const out = base.map(([t, c, y]) => g.put(t, col + c, row + y, C.deep))
-  out.push(g.put('dense', col, row, C.mute), g.put('bm25', col, row + 2, C.mute), g.put('answer', col + 18, row + 1, C.ink, { face: 'monoMedium' }))
-  out.push(g.put('else', col, row + 3, C.mute), g.put('"i don\'t know"', col + 7, row + 3, C.coral))
-  // The light runs along the wiring, one step at a time.
-  const steps = [
-    [['-', 6, 0], ['-', 6, 2]],
-    [['+', 7, 0], ['+', 7, 2]],
-    [['+', 7, 1]],
-    [['->', 8, 1]],
-    [['rrf', 11, 1]],
-    [['->', 15, 1]],
-    [['answer', 18, 1]],
-  ]
-  steps.forEach((cells, i) => cells.forEach(([t, c, y]) => out.push(g.put(t, col + c, row + y, C.cyan, { face: 'monoMedium', attrs: light(i * 0.22) }))))
-  const css = `
-    .fl{opacity:0;animation:fl 3.3s steps(1) infinite}
-    @keyframes fl{0%{opacity:1}14%,100%{opacity:0}}`
-  return { svg: out.join(''), css, reduced: '' }
 }
 
 // Gedi: you, and the plans inside your radius.
@@ -77,7 +49,7 @@ function nearby(g, col, row, clipId = 'near') {
 }
 
 const ROWS = (compact) => (compact ? 8.5 : 6)
-const ART = { researchpilot: verify, rag: fuse, gedi: nearby }
+const ART = { researchpilot: verify, gedi: nearby }
 
 function row(p, i, compact) {
   const s = new Sheet()

@@ -39,15 +39,6 @@ export const projects = [
     cell: { label: 'live demo', short: 'live', href: 'https://researchpilot-l60m.onrender.com' },
   },
   {
-    id: 'rag',
-    name: 'RAG CHAT',
-    state: 'EVALUATED',
-    line: 'dense + bm25 retrieval. says "i don\'t know".',
-    stack: 'chroma fastembed bm25',
-    href: 'https://github.com/Nova-0p/rag-chatbot/tree/main/app/chat',
-    cell: { label: 'eval report', short: 'evals', href: 'https://github.com/Nova-0p/rag-chatbot/blob/main/docs/EVALUATION.md' },
-  },
-  {
     id: 'gedi',
     name: 'GEDI',
     state: 'LIVE',
@@ -68,6 +59,6 @@ export const stack = [
 
 export const links = [
   { id: 'linkedin', label: 'linkedin', href: 'https://www.linkedin.com/in/aditya-singh-rajawat69' },
-  { id: 'x', label: 'x', href: 'https://x.com/NOVA__2004' },
+  { id: 'instagram', label: 'instagram', href: 'https://www.instagram.com/rajawat_adi19/' },
   { id: 'repos', label: 'all repos', href: 'https://github.com/Nova-0p?tab=repositories' },
 ]

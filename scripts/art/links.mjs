@@ -13,7 +13,10 @@ function link(l, i, compact) {
   const body = [rect(0, 0, W, H, C.panel), rect(0, 0, W, 1, C.line)]
   if (i) body.push(rect(0, 0, 1, H, C.line))
   body.push(g.put('%', pad, 1, C.violet, { face: 'monoMedium' }), g.put('open', pad + 2, 1, C.mute), chase(g, cols - pad - 3, 1))
-  body.push(s.text(l.label.toUpperCase(), { face: 'display', axes: { wght: 900, wdth: 100 }, size: compact ? 26 : 30, x: g.x(pad), y: g.y(4) - 6, fill: C.ink, tracking: 0.01 }).svg)
+  const face = { face: 'display', axes: { wght: 900, wdth: 100 }, tracking: 0.01 }
+  // The longest name sets the size, so the three cells match and none touches its edge.
+  const size = Math.min(compact ? 26 : 30, ...links.map((each) => s.fit(each.label.toUpperCase(), W - g.x(pad) - pad * CW - 6, face)))
+  body.push(s.text(l.label.toUpperCase(), { ...face, size, x: g.x(pad), y: g.y(4) - 6, fill: C.ink }).svg)
   return svg({ W, H, sheet: s, body: body.join(''), style: MOTION, title: `Open ${l.label}` })
 }
 
