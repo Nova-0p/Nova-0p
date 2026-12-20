@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="230" viewBox="0 0 430 230" role="img" aria-label="ResearchPilot">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2f7"/><stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1" cy="0" r="0.9">
+      <stop offset="0" stop-color="#7aa2f7" stop-opacity="0.13"/><stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="f"><rect width="430" height="230" rx="12"/></clipPath>
+  </defs>
+  <style>
+    .star { opacity: .12; animation: tw ease-in-out infinite alternate; }
+    @keyframes tw { to { opacity: .55; } }
+    @media (prefers-reduced-motion: reduce) { .star { animation: none; } }
+  </style>
+  <g clip-path="url(#f)">
+    <rect width="430" height="230" fill="#0d1117"/>
+    <rect width="430" height="230" fill="url(#glow)"/>
+    <circle cx="195.3" cy="127.8" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:4.1s;animation-delay:4.3s"/>
+    <circle cx="86.6" cy="180.0" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:4.7s;animation-delay:4.0s"/>
+    <circle cx="47.0" cy="72.9" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:4.4s;animation-delay:4.5s"/>
+    <circle cx="270.7" cy="135.4" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:5.9s;animation-delay:3.3s"/>
+    <circle cx="262.8" cy="41.7" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:5.4s;animation-delay:0.3s"/>
+    <circle cx="22.8" cy="196.2" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:5.2s;animation-delay:1.6s"/>
+    <circle cx="252.7" cy="49.8" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:4.7s;animation-delay:2.5s"/>
+    <circle cx="282.3" cy="105.9" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:3.9s;animation-delay:2.8s"/>
+    <circle cx="393.7" cy="25.8" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:3.6s;animation-delay:1.1s"/>
+    <circle cx="127.7" cy="23.0" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.9s;animation-delay:4.2s"/>
+    <circle cx="168.0" cy="213.0" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.2s;animation-delay:4.6s"/>
+    <circle cx="29.7" cy="88.3" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:4.0s;animation-delay:2.8s"/>
+    <circle cx="90.2" cy="152.4" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:2.8s;animation-delay:1.7s"/>
+    <circle cx="407.1" cy="170.2" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.0s;animation-delay:3.5s"/>
+    <circle cx="12.5" cy="107.5" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:3.1s;animation-delay:2.8s"/>
+    <circle cx="193.2" cy="48.8" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:4.0s;animation-delay:1.9s"/>
+    <circle cx="171.5" cy="219.9" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.4s;animation-delay:4.9s"/>
+    <circle cx="340.6" cy="73.1" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:3.2s;animation-delay:2.0s"/>
+    <circle cx="361.7" cy="145.4" r="0.6" fill="#c9d1d9" class="star" style="animation-duration:2.6s;animation-delay:0.7s"/>
+    <circle cx="190.8" cy="10.0" r="1.0" fill="#c9d1d9" class="star" style="animation-duration:5.4s;animation-delay:1.9s"/>
+    <circle cx="38.8" cy="52.7" r="0.8" fill="#c9d1d9" class="star" style="animation-duration:2.6s;animation-delay:1.8s"/>
+    <circle cx="265.6" cy="35.2" r="1.2" fill="#c9d1d9" class="star" style="animation-duration:5.4s;animation-delay:0.7s"/>
+    <rect width="430" height="2" fill="url(#edge)"/>
+  </g>
+  <rect x=".5" y=".5" width="429" height="229" rx="12" fill="none" stroke="#30363d"/>
+  <text x="28" y="40" fill="#7aa2f7" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px;letter-spacing:1px">01  /  MULTI-AGENT AI</text>
+  <text x="402" y="40" text-anchor="end" fill="#7d8590" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">↗</text>
+  <text x="28" y="78" fill="#e6edf3" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:25px;font-weight:700">ResearchPilot</text>
+  <text x="28" y="99" fill="#e6edf3" opacity=".85" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:14px;font-style:italic">Research you can check, sentence by sentence.</text>
+    <text x="28" y="122" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">Plans, reads the web and writes cited reports,</text>
+    <text x="28" y="142" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">then deletes every sentence its sources don’t back.</text>
+    <text x="28" y="162" fill="#7d8590" style="font-family:-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;font-size:13.5px">Chat with the result through RAG.</text>
+  <line x1="28" y1="184" x2="402" y2="184" stroke="#30363d"/>
+  <text x="28" y="208" fill="#7d8590" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">langgraph · fastapi · chroma · rag</text>
+  <text x="402" y="208" text-anchor="end" fill="#7aa2f7" style="font-family:ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;font-size:12px">● live</text>
+</svg>
