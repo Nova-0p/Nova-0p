@@ -1,0 +1,17 @@
+{
+  "name": "nova-0p-profile",
+  "private": true,
+  "type": "module",
+  "description": "Build script for the profile README artwork. Edit scripts/content.mjs, then run: npm run build",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "activity": "node scripts/fetch-activity.mjs && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "fontkit": "3.1.1",
+    "simple-icons": "16.41.0"
+  }
+}
