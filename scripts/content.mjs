@@ -36,7 +36,7 @@ export const projects = [
     line: "writes a cited report, cuts what it can't back.",
     stack: 'langgraph fastapi langsmith',
     href: 'https://github.com/Nova-0p/rag-chatbot',
-    cell: { label: 'live demo', short: 'live', href: 'https://researchpilot-l60m.onrender.com' },
+    cell: { label: 'live demo', short: 'live', href: 'https://rag-chatbot-v4t2.onrender.com' },
   },
   {
     id: 'gedi',
